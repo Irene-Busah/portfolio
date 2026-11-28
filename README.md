@@ -2,6 +2,8 @@
 
 Personal portfolio of **Irene Busah**, Backend & AI/ML Engineer.
 
+**Live site:** [irene-busah.github.io/portfolio](https://irene-busah.github.io/portfolio/)
+
 A single static page: no build step and no framework.
 
 ## Structure
