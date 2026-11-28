@@ -48,6 +48,112 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── Hero pipeline log ── */
+  const log = document.getElementById('viz-log');
+  const LOG_LINES = [
+    ['p', '$ opento ingest --sources all'],
+    ['ok', '✓ 792 roles scanned · eligibility checked'],
+    ['p', '$ pytest -q'],
+    ['ok', '✓ 137 passed'],
+    ['p', '$ driftwatch check'],
+    ['ok', '✓ no breaking schema changes'],
+    ['p', '$ mlflow runs list --best'],
+    ['ok', '✓ burnout-gbm  r2=0.93  mae=0.04'],
+    ['p', '$ airflow dags trigger creator_discovery'],
+    ['ok', '✓ 6 DAGs healthy · queue draining'],
+  ];
+  const MAX_LINES = 5;
+
+  function addLine(kind, text) {
+    const old = log.querySelector('.c');
+    if (old) old.remove();
+    const line = document.createElement('div');
+    line.className = 'log-line';
+    const span = document.createElement('span');
+    span.className = kind;
+    span.textContent = text;
+    line.appendChild(span);
+    line.insertAdjacentHTML('beforeend', ' <span class="c"></span>');
+    log.appendChild(line);
+    while (log.children.length > MAX_LINES) log.firstElementChild.remove();
+  }
+
+  if (log) {
+    if (reduceMotion) {
+      LOG_LINES.slice(-MAX_LINES).forEach(([k, t]) => addLine(k, t));
+    } else {
+      let i = 0;
+      const tick = () => {
+        const [k, t] = LOG_LINES[i % LOG_LINES.length];
+        addLine(k, t);
+        i++;
+        setTimeout(tick, k === 'p' ? 700 : 1500);
+      };
+      tick();
+    }
+  }
+
+  /* ── Count-up numbers ── */
+  function runCount(el) {
+    const target   = parseFloat(el.dataset.count);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const prefix   = el.dataset.prefix || '';
+    const suffix   = el.dataset.suffix || '';
+    const start    = performance.now();
+    const dur      = 1400;
+    const step = now => {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + (target * eased).toFixed(decimals) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* ── Scroll reveal + count trigger ── */
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        el.classList.add('in');
+        el.querySelectorAll('[data-count]').forEach(runCount);
+        io.unobserve(el);
+        // Hand transitions back to the element's own hover styles once revealed
+        const delay = parseInt(el.style.transitionDelay || '0', 10);
+        setTimeout(() => {
+          el.classList.remove('reveal', 'in');
+          el.style.transitionDelay = '';
+        }, 650 + delay);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    const targets = document.querySelectorAll(
+      '.impact-grid, .section .kicker, .section .section-title, .section-head, .role, .project, .skill-card, .edu, .more-list, .beyond, .contact-form, .contact-intro, .contact-list'
+    );
+    targets.forEach(el => {
+      el.classList.add('reveal');
+      // stagger siblings in grids
+      const parent = el.parentElement;
+      if (parent && /project-grid|skill-grid|edu-grid/.test(parent.className)) {
+        const idx = Array.prototype.indexOf.call(parent.children, el);
+        el.style.transitionDelay = (idx % 3) * 80 + 'ms';
+      }
+      io.observe(el);
+    });
+  }
+
+  /* ── Spotlight on project cards ── */
+  document.querySelectorAll('.project').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
   /* ── Footer year ── */
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
