@@ -359,7 +359,7 @@ strong { font-weight: 600; color: var(--text); }
 @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; gap: 32px; } }
 .contact-intro { color: var(--text-soft); margin-top: -16px; }
 .contact-list { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; }
-.contact-list li { display: grid; grid-template-columns: 80px 1fr; gap: 12px; font-size: 0.95rem; }
+.contact-list li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; font-size: 0.95rem; }
 .contact-list span { color: var(--muted); }
 .contact-list a { overflow-wrap: anywhere; }
 
@@ -545,13 +545,32 @@ strong { font-weight: 600; color: var(--text); }
 }
 .impact-item { padding: 22px 20px; border-right: 1px solid var(--border); }
 .impact-item:last-child { border-right: 0; }
+.impact-item {
+  display: flex; flex-direction: column; gap: 4px;
+  color: inherit; position: relative; transition: background 0.2s;
+}
+.impact-item:hover { text-decoration: none; background: var(--bg-soft); color: inherit; }
+.impact-ico {
+  width: 38px; height: 38px; border-radius: 9px; margin-bottom: 10px;
+  display: grid; place-items: center;
+  color: var(--accent); background: var(--accent-soft);
+}
+.impact-item:nth-child(even) .impact-ico { color: var(--accent-2); background: var(--accent-2-soft); }
+.impact-title { font-weight: 600; font-size: 1rem; color: var(--text); letter-spacing: -0.01em; }
+.impact-stack { font-size: 0.83rem; color: var(--text-soft); line-height: 1.45; }
+.impact-count {
+  margin-top: auto; padding-top: 14px;
+  font: 500 0.8rem/1 var(--font-mono); color: var(--muted);
+  display: inline-flex; align-items: baseline; gap: 6px;
+}
 .impact-num {
-  font-size: 1.9rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
+  font: 700 1.6rem/1 var(--font-sans); letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.impact-label { margin-top: 6px; font-size: 0.85rem; color: var(--text-soft); line-height: 1.45; }
+.impact-arrow { transition: transform 0.2s; }
+.impact-item:hover .impact-arrow { transform: translateX(4px); color: var(--accent); }
 @media (max-width: 760px) {
   .impact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .impact-item:nth-child(2) { border-right: 0; }

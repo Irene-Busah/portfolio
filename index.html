@@ -89,6 +89,9 @@
           <li><a href="https://linkedin.com/in/irene-busah" target="_blank" rel="noopener" aria-label="LinkedIn">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0Z"/></svg>
           </a></li>
+          <li><a href="https://codeforces.com/profile/irenebusah" target="_blank" rel="noopener" aria-label="Codeforces">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1.5" y="9" width="6" height="12" rx="1.5"/><rect x="9" y="3" width="6" height="18" rx="1.5"/><rect x="16.5" y="12" width="6" height="9" rx="1.5"/></svg>
+          </a></li>
           <li><a href="mailto:i.busah123@gmail.com" aria-label="Email">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
           </a></li>
@@ -118,25 +121,33 @@
       </div>
     </section>
 
-    <!-- ═══ IMPACT STRIP ═══ -->
-    <section class="impact" aria-label="Highlights">
+    <!-- ═══ WHAT I DO ═══ -->
+    <section class="impact" aria-label="What I do">
       <div class="container impact-grid">
-        <div class="impact-item">
-          <div class="impact-num" data-count="80" data-suffix="%">80%</div>
-          <div class="impact-label">less manual data processing at Rwanda's Ministry of Infrastructure</div>
-        </div>
-        <div class="impact-item">
-          <div class="impact-num" data-count="15" data-suffix="k+">15k+</div>
-          <div class="impact-label">building permits processed across 30+ districts</div>
-        </div>
-        <div class="impact-item">
-          <div class="impact-num" data-count="792">792</div>
-          <div class="impact-label">job postings screened by Opento's eligibility engine</div>
-        </div>
-        <div class="impact-item">
-          <div class="impact-num" data-count="0.93" data-decimals="2" data-prefix="R² ">R² 0.93</div>
-          <div class="impact-label">burnout severity model on 22,750 records</div>
-        </div>
+        <a class="impact-item" href="#projects">
+          <span class="impact-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10l-3-3M17 17H7l3 3"/></svg></span>
+          <span class="impact-title">Backend &amp; APIs</span>
+          <span class="impact-stack">FastAPI · Django · Spring Boot · Kafka</span>
+          <span class="impact-count"><span class="impact-num" data-count="5">5</span> projects <span class="impact-arrow" aria-hidden="true">→</span></span>
+        </a>
+        <a class="impact-item" href="#projects">
+          <span class="impact-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+          <span class="impact-title">Data pipelines</span>
+          <span class="impact-stack">Airflow · Prefect · Spark · ClickHouse</span>
+          <span class="impact-count"><span class="impact-num" data-count="4">4</span> projects <span class="impact-arrow" aria-hidden="true">→</span></span>
+        </a>
+        <a class="impact-item" href="#projects">
+          <span class="impact-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><path d="M7 6.8 10.2 11M7 17.2l3.2-4.2M14 12h3"/></svg></span>
+          <span class="impact-title">Production ML</span>
+          <span class="impact-stack">PyTorch · scikit-learn · MLflow · DVC</span>
+          <span class="impact-count"><span class="impact-num" data-count="5">5</span> projects <span class="impact-arrow" aria-hidden="true">→</span></span>
+        </a>
+        <a class="impact-item" href="#projects">
+          <span class="impact-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg></span>
+          <span class="impact-title">LLM systems</span>
+          <span class="impact-stack">RAG · agents · guardrails · evaluation</span>
+          <span class="impact-count"><span class="impact-num" data-count="3">3</span> projects <span class="impact-arrow" aria-hidden="true">→</span></span>
+        </a>
       </div>
     </section>
 
@@ -413,6 +424,7 @@
             <li><span>LinkedIn</span><a href="https://linkedin.com/in/irene-busah" target="_blank" rel="noopener">in/irene-busah</a></li>
             <li><span>GitHub</span><a href="https://github.com/Irene-Busah" target="_blank" rel="noopener">Irene-Busah</a></li>
             <li><span>Kaggle</span><a href="https://kaggle.com/irenebusah" target="_blank" rel="noopener">irenebusah</a></li>
+            <li><span>Codeforces</span><a href="https://codeforces.com/profile/irenebusah" target="_blank" rel="noopener">irenebusah</a></li>
           </ul>
         </div>
 
