@@ -3,650 +3,391 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Irene Busah — Data Scientist & ML Engineer</title>
-  <meta name="description" content="Portfolio of Irene Busah — Data Scientist, ML Engineer, and competitive programmer building data-intensive scalable systems." />
+  <title>Irene Busah — Backend & AI/ML Engineer</title>
+  <meta name="description" content="Irene Busah is a backend and AI/ML engineer building scalable APIs, data pipelines and production machine learning systems." />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23020812'/><text x='50' y='68' font-family='monospace' font-size='55' font-weight='bold' fill='%2300f5ff' text-anchor='middle'>IB</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='66' font-family='Helvetica,Arial,sans-serif' font-size='46' font-weight='700' fill='white' text-anchor='middle'>IB</text></svg>" />
 
-  <!-- EmailJS -->
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script type="text/javascript">
-    (function(){
-      emailjs.init({ publicKey: '86wHK9_WkNBbqOJbQ' });
+  <!-- Apply saved theme before paint to avoid a flash -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
     })();
   </script>
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/nav.css" />
-  <link rel="stylesheet" href="css/hero.css" />
-  <link rel="stylesheet" href="css/skills.css" />
-  <link rel="stylesheet" href="css/projects.css" />
-  <link rel="stylesheet" href="css/cp.css" />
-  <link rel="stylesheet" href="css/blog.css" />
-  <link rel="stylesheet" href="css/contact.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
 
-  <!-- Cursor styles (inline for immediate paint) -->
-  <style>
-    #cursor {
-      width: 12px; height: 12px; border-radius: 50%;
-      background: var(--neon);
-      position: fixed; pointer-events: none; z-index: 9999;
-      box-shadow: 0 0 10px var(--neon), 0 0 30px rgba(0,245,255,0.4);
-      transition: transform 0.1s;
-    }
-    #cursor-ring {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 1px solid rgba(0,245,255,0.5);
-      position: fixed; pointer-events: none; z-index: 9998;
-      transition: transform 0.15s, border-color 0.15s;
-    }
-    #bg-canvas {
-      position: fixed; top: 0; left: 0;
-      width: 100%; height: 100%;
-      z-index: 0; opacity: 0.5;
-      pointer-events: none;
-    }
-  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
 
-  <!-- Ambient -->
-  <div id="cursor"></div>
-  <div id="cursor-ring"></div>
-  <canvas id="bg-canvas"></canvas>
-  <div class="grid-deco"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ═══ NAVIGATION ═══ -->
-  <nav>
-    <a href="#hero" class="nav-logo">IB<span>/</span>DEV</a>
-    <ul class="nav-links">
-      <li><a href="#about">about</a></li>
-      <li><a href="#skills">skills</a></li>
-      <li><a href="#projects">projects</a></li>
-      <li><a href="#research">research</a></li>
-      <li><a href="#competitive">cp</a></li>
-      <li><a href="#blog">blog</a></li>
-      <li><a href="#contact">contact</a></li>
-    </ul>
-    <a href="mailto:i.busah123@gmail.com" class="nav-cta">HIRE ME</a>
-    <button class="nav-hamburger" aria-label="menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <!-- ═══ HERO ═══ -->
-  <section id="hero">
-    <div class="hero-eyebrow">// HELLO, WORLD — WELCOME TO MY SPACE</div>
-    <h1 class="hero-name">IRENE BUSAH</h1>
-    <div class="hero-role">
-      <span id="typed-role">Data Scientist</span><span class="cursor-blink"></span>
-    </div>
-    <div class="hero-micro">BUILDING DATA-INTENSIVE SCALABLE SYSTEMS · MICROSERVICES · ML PIPELINES</div>
-    <p class="hero-desc">
-      I design and build <strong>intelligent, scalable systems</strong> — from end-to-end ML pipelines
-      and data-intensive microservices to predictive analytics at scale. Passionate about
-      turning raw data into decisions and sharpening algorithms through competitive programming, every day.
-    </p>
-    <div class="hero-ctas">
-      <a href="#projects" class="btn btn-primary">VIEW PROJECTS</a>
-      <a href="#competitive" class="btn btn-secondary">CHALLENGE WALL</a>
-      <a href="https://docs.google.com/document/d/1qezbDZ5H6nNL4G3SGE1K7P9ZT49TK1b1pR6JnaRCTXA/edit?usp=sharing"
-         target="_blank" rel="noopener" class="btn btn-secondary">RESUME ↗</a>
-    </div>
-    <div class="hero-stats">
-      <div class="stat-item">
-        <div class="stat-number">3+</div>
-        <div class="stat-label">YRS EXPERIENCE</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number" id="stat-repos">—</div>
-        <div class="stat-label">PUBLIC REPOS</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number">∞</div>
-        <div class="stat-label">PROBLEMS SOLVED</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number">5</div>
-        <div class="stat-label">CP TOPICS ACTIVE</div>
+  <!-- ═══ HEADER ═══ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">Irene Busah</a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
-    <div class="hero-scroll-hint">
-      <div class="scroll-line"></div>
-      SCROLL
-    </div>
-  </section>
+  </header>
 
-  <!-- ═══ ABOUT ═══ -->
-  <section id="about">
-    <div class="section-wrap">
-      <div class="section-header reveal">
-        <span class="section-tag">// 01 — ABOUT</span>
-        <h2 class="section-title">WHO I AM</h2>
-        <div class="section-line"></div>
+  <main id="main">
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero" id="top">
+      <div class="container">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Open to backend, ML and data engineering roles</p>
+        <h1 class="hero-title">Irene Busah</h1>
+        <p class="hero-role">Backend &amp; AI/ML Engineer</p>
+        <p class="hero-lede">
+          I design and build scalable APIs, data pipelines and machine learning systems,
+          and care about making them reliable once they're in production.
+          MSIT graduate from Carnegie Mellon University, specialising in Data Science &amp; Applied Machine Learning.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Get in touch</a>
+          <a href="resume.pdf" class="btn btn-ghost" target="_blank" rel="noopener">
+            Resume
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          </a>
+        </div>
+        <ul class="social-row" aria-label="Profiles">
+          <li><a href="https://github.com/Irene-Busah" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a></li>
+          <li><a href="https://linkedin.com/in/irene-busah" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0Z"/></svg>
+          </a></li>
+          <li><a href="mailto:i.busah123@gmail.com" aria-label="Email">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          </a></li>
+        </ul>
       </div>
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p style="font-size: 1.05rem; color: #fff; margin-bottom: 2rem;">
-            I'm a <strong>Data Scientist & ML Engineer</strong> who builds things end-to-end — bridging the gap between raw data and production-ready applications.
-          </p>
+    </section>
 
-          <ul class="about-list">
-            <li>
-              <div class="about-list-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
-              </div>
-              <div class="about-list-content">
-                <strong>Scalable Microservices</strong>
-                <span>Architecting loosely coupled, event-driven services that process high-throughput streams securely and reliably.</span>
-              </div>
-            </li>
-            <li>
-              <div class="about-list-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.002 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg>
-              </div>
-              <div class="about-list-content">
-                <strong>Full-Lifecycle ML</strong>
-                <span>Expertise spanning Big Data engineering, deep learning, computer vision, and MLOps deployments.</span>
-              </div>
-            </li>
-            <li>
-              <div class="about-list-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
-              </div>
-              <div class="about-list-content">
-                <strong>Algorithmic Rigor</strong>
-                <span>Active competitive programmer refining optimization skills, and a public speaker on tech & engineering.</span>
-              </div>
-            </li>
+    <!-- ═══ EXPERIENCE ═══ -->
+    <section class="section" id="experience">
+      <div class="container">
+        <h2 class="section-title">Experience</h2>
+
+        <ol class="timeline">
+          <li class="role">
+            <div class="role-date">Jan 2026 – Sep 2026</div>
+            <div class="role-body">
+              <h3 class="role-title">Research Associate</h3>
+              <p class="role-org">Carnegie Mellon University Africa · Kigali, Rwanda</p>
+              <p>Researched human–AI co-creative collaboration: how large language models can preserve human intent, agency and meaning across iterative creative workflows. Explored ways to improve LLM controllability, output diversity and semantic stability, and to resist generative homogenisation.</p>
+              <ul class="chips"><li>LLMs</li><li>Computational creativity</li><li>Human evaluation</li></ul>
+            </div>
+          </li>
+
+          <li class="role">
+            <div class="role-date">Jun 2026 – Jul 2026</div>
+            <div class="role-body">
+              <h3 class="role-title">Data Scientist</h3>
+              <p class="role-org">Pastel AI · San Francisco, CA</p>
+              <p>Contributed to a cheque fraud detection model for US banking institutions. Curated and preprocessed cheque-image data, used Gemini OCR to extract text from cheques, applied traditional OCR in a signature-forgery detection workflow, and tracked experiments with MLflow.</p>
+              <ul class="chips"><li>Python</li><li>Computer vision</li><li>OCR</li><li>MLflow</li></ul>
+            </div>
+          </li>
+
+          <li class="role">
+            <div class="role-date">Sep 2025 – Dec 2025</div>
+            <div class="role-body">
+              <h3 class="role-title">Lab Assistant</h3>
+              <p class="role-org">Carnegie Mellon University, Bakery Square Lab · Pittsburgh, PA</p>
+              <p>Supported AI and ML projects with software setup, data preparation and system maintenance, and worked with graduate researchers to test and refine computational models.</p>
+            </div>
+          </li>
+
+          <li class="role">
+            <div class="role-date">Jun 2025 – Aug 2025</div>
+            <div class="role-body">
+              <h3 class="role-title">Graduate Research Assistant</h3>
+              <p class="role-org">Carnegie Mellon University Africa · Rwanda</p>
+              <p>Built data ingestion and preprocessing pipelines for a mobile tuberculosis screening system, served ML models through REST APIs, and streamlined the audio processing workflow to support early diagnosis in low-resource settings.</p>
+              <ul class="chips"><li>REST APIs</li><li>Audio ML</li><li>Data pipelines</li></ul>
+            </div>
+          </li>
+
+          <li class="role">
+            <div class="role-date">Internship</div>
+            <div class="role-body">
+              <h3 class="role-title">Data Science Intern</h3>
+              <p class="role-org">Rwanda Ministry of Infrastructure (MININFRA)</p>
+              <p>Helped build a real-time real estate intelligence system supporting Rwanda's urbanisation policy: ETL pipelines, high-throughput ingestion into ClickHouse and geospatial analytics. This cut the ministry's manual data processing workload by <strong>80%</strong>.</p>
+              <ul class="chips"><li>ClickHouse</li><li>FastAPI</li><li>ETL</li><li>Geospatial</li></ul>
+            </div>
+          </li>
+
+          <li class="role">
+            <div class="role-date">Jan 2023 – Jun 2024</div>
+            <div class="role-body">
+              <h3 class="role-title">Backend Software Engineer</h3>
+              <p class="role-org">Comprehensive Staffing Resources Ltd · Rwanda</p>
+              <p>Designed and developed web solutions, from websites to business applications, that improved operational efficiency and user experience.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ═══ PROJECTS ═══ -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Selected projects</h2>
+          <a class="text-link" href="https://github.com/Irene-Busah?tab=repositories" target="_blank" rel="noopener">All repositories →</a>
+        </div>
+
+        <div class="project-grid">
+
+          <article class="project project--featured">
+            <div class="project-top">
+              <span class="project-kind">AI platform</span>
+              <a class="project-link" href="https://13-63-245-83.sslip.io/" target="_blank" rel="noopener">Live demo ↗</a>
+            </div>
+            <h3 class="project-title">Opento — AI job-matching platform &amp; browser extension</h3>
+            <p>An AI job discovery platform that pulls from multiple job sources and uses LLM extraction, semantic search and ranking to match roles to a candidate's profile, with an explanation for each match.</p>
+            <ul class="project-points">
+              <li>An eligibility engine checks location and work-authorisation rules. It flagged over 50% of 792 tested roles as closed to a candidate in a sample location.</li>
+              <li>A Chrome extension (Manifest V3) adds job-page analysis, application tracking, résumé-grounded application help and deduplicated alerts, backed by 137 automated tests.</li>
+            </ul>
+            <ul class="chips"><li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>ChromaDB</li><li>OpenAI</li><li>Prefect</li><li>Docker</li></ul>
+          </article>
+
+          <article class="project">
+            <div class="project-top">
+              <span class="project-kind">LLM application</span>
+              <a class="project-link" href="https://github.com/Irene-Busah/bank-client-discovery-simulator" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+            <h3 class="project-title">Bank Client Discovery Simulator</h3>
+            <p>A practice tool where business students interview AI bank clients and get coached on their questioning. An AI checker plus a Python validator act as a gate, so hidden client needs come out only when a student asks a relevant question. The tool records which question uncovered each need.</p>
+            <ul class="chips"><li>Python</li><li>Streamlit</li><li>LLM guardrails</li><li>pytest</li></ul>
+          </article>
+
+          <article class="project">
+            <div class="project-top">
+              <span class="project-kind">Data pipeline</span>
+              <a class="project-link" href="https://github.com/Irene-Busah/creator-discovery-pipeline" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+            <h3 class="project-title">Creator Discovery Pipeline</h3>
+            <p>A pipeline that discovers, enriches, scores and sorts TikTok creators into an A/B/C outreach queue. It runs as six independent Airflow DAGs linked by queue tables, with idempotent enqueueing and tier-based refresh intervals. Candidates are filtered on data already in hand before any billed API call is made.</p>
+            <ul class="chips"><li>Airflow</li><li>PostgreSQL</li><li>Docker</li><li>Apify</li></ul>
+          </article>
+
+          <article class="project">
+            <div class="project-top">
+              <span class="project-kind">Developer tool</span>
+              <a class="project-link" href="https://github.com/Irene-Busah/driftwatch" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+            <h3 class="project-title">Driftwatch</h3>
+            <p>A CLI that catches database schema drift before it causes an outage. It snapshots the schema on every commit through a git hook and sorts changes into breaking, warning or info. In CI, it blocks pull requests that contain breaking changes.</p>
+            <ul class="chips"><li>Python</li><li>CLI</li><li>SQLite</li><li>GitHub Actions</li></ul>
+          </article>
+
+          <article class="project">
+            <div class="project-top">
+              <span class="project-kind">Backend</span>
+            </div>
+            <h3 class="project-title">e-Health Patient Case &amp; Care Coordination Platform</h3>
+            <p>Led backend development of a platform that digitises patient case submission, triage and care coordination, with role-based workflows, real-time patient–provider messaging, case routing and an AI assistant that draws on the patient's medical history.</p>
+            <ul class="chips"><li>Django REST</li><li>Channels</li><li>WebSockets</li><li>JWT</li><li>RBAC</li></ul>
+          </article>
+
+          <article class="project">
+            <div class="project-top">
+              <span class="project-kind">Data engineering</span>
+            </div>
+            <h3 class="project-title">Real Estate Development Analytics</h3>
+            <p>An end-to-end pipeline for the Ministry of Infrastructure that processes 15,000+ building permit records across 30+ districts, giving near-real-time visibility into national development activity. Automated ingestion cut processing time by 60%.</p>
+            <ul class="chips"><li>ClickHouse</li><li>FastAPI</li><li>Grafana</li><li>Docker</li></ul>
+          </article>
+
+          <article class="project">
+            <div class="project-top">
+              <span class="project-kind">Healthcare ML</span>
+              <a class="project-link" href="https://github.com/Irene-Busah/TB-Cough-Analyzer-CMU" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+            <h3 class="project-title">TB Screening Cough Analyser</h3>
+            <p>Backend pipelines and REST APIs for a mobile TB screening system: cough-audio upload, preprocessing, feature extraction and inference with a lightweight deep-learning classifier. Includes secure storage and automated cleanup.</p>
+            <ul class="chips"><li>Deep learning</li><li>Audio</li><li>REST APIs</li></ul>
+          </article>
+
+          <article class="project">
+            <div class="project-top">
+              <span class="project-kind">Machine learning</span>
+              <a class="project-link" href="https://github.com/Irene-Busah/Big-Data-Science/tree/main/Projects/burnout-severity-research" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+            <h3 class="project-title">Burnout Spectrum Modelling</h3>
+            <p>An ML pipeline over 22,750 employee records combining PCA, clustering and gradient boosting to model burnout severity (R² ≈ 0.93, MAE ≈ 0.04). The results were turned into recommendations on workload, recognition and managerial support.</p>
+            <ul class="chips"><li>scikit-learn</li><li>PCA</li><li>Clustering</li><li>Pandas</li></ul>
+          </article>
+
+        </div>
+
+        <h3 class="subhead">More work</h3>
+        <ul class="more-list">
+          <li>
+            <a href="https://github.com/Irene-Busah/poetry-evaluation-research" target="_blank" rel="noopener">Poetry Evaluation Study</a>
+            <span>Platform for collecting human pairwise judgements of AI-generated poetry under different prompt-augmentation strategies.</span>
+          </li>
+          <li>
+            <a href="https://github.com/Irene-Busah/11-785-adversial-patch-object-detection" target="_blank" rel="noopener">Adversarial Patch Defences</a>
+            <span>Research on making object detection robust to adversarial patches with inpainting, YOLOv12 attention regularisation and ensemble consensus.</span>
+          </li>
+          <li>
+            <a href="https://github.com/Irene-Busah/student-academic-risk-analytics" target="_blank" rel="noopener">Student Academic Risk Analytics</a>
+            <span>Early identification of at-risk students with explainable ML and a REST API for real-time risk scoring.</span>
+          </li>
+          <li>
+            <a href="https://github.com/Irene-Busah/dev-toolbox" target="_blank" rel="noopener">dev-toolbox</a>
+            <span>CLI suite with safe branch switching (auto-stash) and one-command replay of failed API requests.</span>
+          </li>
+          <li>
+            <a href="https://github.com/Irene-Busah/Network-Security-Project" target="_blank" rel="noopener">Network Security MLOps</a>
+            <span>End-to-end MLOps project covering versioning, CI/CD, deployment and monitoring.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ═══ SKILLS ═══ -->
+    <section class="section" id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <dl class="skills">
+          <div class="skill-row">
+            <dt>Languages</dt>
+            <dd>Python, Java, JavaScript, SQL, R, C++</dd>
+          </div>
+          <div class="skill-row">
+            <dt>Backend</dt>
+            <dd>FastAPI, Django, Flask, Spring Boot, REST APIs, microservices, event-driven architecture, Apache Kafka, system design</dd>
+          </div>
+          <div class="skill-row">
+            <dt>Machine learning</dt>
+            <dd>PyTorch, scikit-learn, Pandas, NumPy, deep learning, computer vision, NLP, feature engineering, model evaluation</dd>
+          </div>
+          <div class="skill-row">
+            <dt>Generative AI</dt>
+            <dd>LLM APIs, RAG, embeddings &amp; vector databases, AI agents &amp; tool use, fine-tuning (LoRA, QLoRA), Hugging Face, LLM evaluation</dd>
+          </div>
+          <div class="skill-row">
+            <dt>Data engineering</dt>
+            <dd>Apache Spark, Hadoop/MapReduce, ETL pipelines, Airflow, Prefect, web scraping, data versioning</dd>
+          </div>
+          <div class="skill-row">
+            <dt>MLOps &amp; cloud</dt>
+            <dd>MLflow, DVC, DAGsHub, model serving, CI/CD, Docker, Kubernetes, AWS (EC2, S3, IAM, EKS), Ansible</dd>
+          </div>
+          <div class="skill-row">
+            <dt>Data stores</dt>
+            <dd>PostgreSQL, MySQL, MongoDB, ClickHouse, ChromaDB</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ═══ EDUCATION ═══ -->
+    <section class="section" id="education">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
+        <div class="edu-grid">
+          <div class="edu">
+            <p class="role-date">Aug 2024 – May 2026</p>
+            <h3 class="role-title">M.S. Information Technology</h3>
+            <p class="role-org">Carnegie Mellon University Africa · Kigali &amp; Pittsburgh</p>
+            <p>Specialisation in Data Science &amp; Applied Machine Learning</p>
+          </div>
+          <div class="edu">
+            <p class="role-date">Jan 2021 – Jun 2024</p>
+            <h3 class="role-title">BSc (Hons) Computer Science</h3>
+            <p class="role-org">African Leadership University · Kigali</p>
+            <p>Specialisation in Software Engineering</p>
+          </div>
+        </div>
+
+        <h3 class="subhead">Beyond work</h3>
+        <ul class="beyond">
+          <li><strong>Public speaking:</strong> Top Speaker, Toastmasters International Division Speech Contest.</li>
+          <li><strong>Leadership:</strong> founding member of the PMI Student Club at CMU-Africa and president of several student clubs.</li>
+          <li><strong>Community:</strong> designed community projects reaching 100+ schoolchildren; mentor to students.</li>
+          <li><strong>Writing:</strong> <a href="https://www.linkedin.com/pulse/from-data-infrastructure-ai-automation-lessons-three-real-world-jwj8f/" target="_blank" rel="noopener">From Data Infrastructure to AI Automation: Lessons from Three Real-World Projects</a></li>
+          <li><strong>Problem solving:</strong> practising algorithms on <a href="https://leetcode.com/busah" target="_blank" rel="noopener">LeetCode</a> and <a href="https://codeforces.com/profile/irenebusah" target="_blank" rel="noopener">Codeforces</a>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ═══ CONTACT ═══ -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <h2 class="section-title">Get in touch</h2>
+          <p class="contact-intro">I'm open to backend, machine learning and data engineering roles, and to research collaborations. Send a message here or email me directly.</p>
+          <ul class="contact-list">
+            <li><span>Email</span><a href="mailto:i.busah123@gmail.com">i.busah123@gmail.com</a></li>
+            <li><span>LinkedIn</span><a href="https://linkedin.com/in/irene-busah" target="_blank" rel="noopener">in/irene-busah</a></li>
+            <li><span>GitHub</span><a href="https://github.com/Irene-Busah" target="_blank" rel="noopener">Irene-Busah</a></li>
+            <li><span>Kaggle</span><a href="https://kaggle.com/irenebusah" target="_blank" rel="noopener">irenebusah</a></li>
           </ul>
         </div>
-        <div class="about-card reveal reveal-delay-2">
-          <div class="about-card-title">// QUICK PROFILE</div>
-          <div class="info-row">
-            <span class="info-label">ROLE</span>
-            <span class="info-value">Data Scientist & ML Engineer</span>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required />
           </div>
-          <div class="info-row">
-            <span class="info-label">SPECIALTY</span>
-            <span class="info-value">Scalable Data Systems · MLOps</span>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required />
           </div>
-          <div class="info-row">
-            <span class="info-label">ARCHITECTURE</span>
-            <span class="info-value">Microservices · Event-Driven</span>
+          <div class="field">
+            <label for="subject">Subject <span class="optional">(optional)</span></label>
+            <input type="text" id="subject" name="subject" />
           </div>
-          <div class="info-row">
-            <span class="info-label">CURRENTLY</span>
-            <span class="info-value">Building AI-powered systems</span>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
           </div>
-          <div class="info-row">
-            <span class="info-label">OPEN TO</span>
-            <span class="info-value">ML · Data Eng · MLOps Roles</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">DAILY GRIND</span>
-            <span class="info-value">Competitive Programming 🏆</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">EMAIL</span>
-            <span class="info-value">i.busah123@gmail.com</span>
-          </div>
-        </div>
+          <button type="submit" class="btn btn-primary" id="form-submit">Send message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Irene Busah</p>
+      <a href="#top">Back to top ↑</a>
     </div>
-  </section>
-
-  <!-- ═══ SKILLS ═══ -->
-  <section id="skills">
-    <div class="section-wrap">
-      <div class="section-header reveal">
-        <span class="section-tag">// 02 — SKILLS</span>
-        <h2 class="section-title">TECH STACK</h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="skills-grid">
-
-        <div class="skill-category reveal">
-          <div class="skill-cat-icon">🐍</div>
-          <div class="skill-cat-title">LANGUAGES</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Python (Advanced)</span>
-            <span class="skill-tag">R (Intermediate)</span>
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag">Java</span>
-            <span class="skill-tag">SQL</span>
-            <span class="skill-tag">HTML / CSS</span>
-          </div>
-        </div>
-
-        <div class="skill-category reveal reveal-delay-1">
-          <div class="skill-cat-icon">🤖</div>
-          <div class="skill-cat-title">DATA SCIENCE & ML</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Pandas</span>
-            <span class="skill-tag">NumPy</span>
-            <span class="skill-tag">Scikit-Learn</span>
-            <span class="skill-tag">TensorFlow</span>
-            <span class="skill-tag">SpaCy</span>
-            <span class="skill-tag">NLTK</span>
-            <span class="skill-tag">Seaborn</span>
-            <span class="skill-tag">Plotnine</span>
-            <span class="skill-tag">Power BI</span>
-            <span class="skill-tag">Grafana</span>
-          </div>
-        </div>
-
-        <div class="skill-category reveal reveal-delay-2">
-          <div class="skill-cat-icon">🔁</div>
-          <div class="skill-cat-title">MLOPS & ORCHESTRATION</div>
-          <div class="skill-tags">
-            <span class="skill-tag">MLflow</span>
-            <span class="skill-tag">Apache Airflow</span>
-            <span class="skill-tag">Prefect</span>
-            <span class="skill-tag">DVC</span>
-            <span class="skill-tag">DAGsHub</span>
-            <span class="skill-tag">GitHub Actions</span>
-            <span class="skill-tag">CI/CD</span>
-          </div>
-        </div>
-
-        <div class="skill-category reveal">
-          <div class="skill-cat-icon">📦</div>
-          <div class="skill-cat-title">BIG DATA & ETL</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Apache Spark</span>
-            <span class="skill-tag">Hadoop MapReduce</span>
-            <span class="skill-tag">ETL / ELT Design</span>
-            <span class="skill-tag">Data Migration</span>
-            <span class="skill-tag">Data Validation</span>
-            <span class="skill-tag">Data Cleaning</span>
-          </div>
-        </div>
-
-        <div class="skill-category reveal reveal-delay-1">
-          <div class="skill-cat-icon">⚙️</div>
-          <div class="skill-cat-title">BACKEND & MICROSERVICES</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Django</span>
-            <span class="skill-tag">FastAPI</span>
-            <span class="skill-tag">Flask</span>
-            <span class="skill-tag">Spring Boot</span>
-            <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">REST API</span>
-            <span class="skill-tag">Microservices</span>
-            <span class="skill-tag">Event-Driven Design</span>
-          </div>
-        </div>
-
-        <div class="skill-category reveal reveal-delay-2">
-          <div class="skill-cat-icon">☁️</div>
-          <div class="skill-cat-title">CLOUD & DEVOPS</div>
-          <div class="skill-tags">
-            <span class="skill-tag">AWS (EC2 · S3 · IAM)</span>
-            <span class="skill-tag">Docker</span>
-            <span class="skill-tag">Linux</span>
-            <span class="skill-tag">Git / GitHub</span>
-            <span class="skill-tag">PostgreSQL</span>
-            <span class="skill-tag">MongoDB</span>
-            <span class="skill-tag">MySQL</span>
-            <span class="skill-tag">Postman</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ PROJECTS ═══ -->
-  <section id="projects">
-    <div class="section-wrap">
-      <div class="projects-header-row reveal">
-        <div class="section-header" style="margin-bottom:0">
-          <span class="section-tag">// 03 — PROJECTS</span>
-          <h2 class="section-title">WHAT I'VE BUILT</h2>
-          <div class="section-line"></div>
-        </div>
-        <a href="https://github.com/Irene-Busah" target="_blank" rel="noopener"
-           class="projects-github-link">→ EXPLORE ALL ON GITHUB</a>
-      </div>
-
-      <p class="projects-note reveal">
-        // Pulling live from GitHub. Every repo below is real and public.<br/>
-        // Click any project name or link to explore the code directly.
-      </p>
-
-      <div id="repos-container"></div>
-    </div>
-  </section>
-
-
-  <!-- ═══ RESEARCH ═══ -->
-  <section id="research">
-    <div class="section-wrap">
-      <div class="section-header reveal">
-        <span class="section-tag">// 04 — RESEARCH</span>
-        <h2 class="section-title">RESEARCH PROJECTS</h2>
-        <div class="section-line"></div>
-      </div>
-
-      <div class="research-grid">
-
-        <div class="research-card reveal">
-          <span class="research-status active">● ACTIVE</span>
-          <div class="research-title">TB Cough Detection via Deep Learning Audio Analysis</div>
-          <div class="research-venue">// CMU Africa · Healthcare AI Lab</div>
-          <div class="research-desc">
-            Developing a non-invasive TB screening system that analyzes cough recordings using CNNs and audio feature extraction (MFCCs, spectrograms) to generate risk scores. Designed for low-resource clinical settings where access to traditional diagnostics is limited.
-          </div>
-          <div class="research-tags">
-            <span class="research-tag">Deep Learning</span>
-            <span class="research-tag">Audio Analysis</span>
-            <span class="research-tag">CNN</span>
-            <span class="research-tag">Healthcare AI</span>
-            <span class="research-tag">TensorFlow</span>
-          </div>
-          <a href="https://github.com/Irene-Busah/TB-Cough-Analyzer-CMU" target="_blank" rel="noopener" class="research-link">VIEW REPO ↗</a>
-        </div>
-
-        <div class="research-card reveal reveal-delay-1">
-          <span class="research-status completed">✓ COMPLETED</span>
-          <div class="research-title">Burnout Severity Prediction Across Demographics</div>
-          <div class="research-venue">// Big Data Science · Academic Research</div>
-          <div class="research-desc">
-            Large-scale study applying predictive modelling and statistical analysis to identify key drivers of occupational burnout severity. Used distributed computing (Spark) to process survey data across multiple demographic cohorts and surface actionable insights.
-          </div>
-          <div class="research-tags">
-            <span class="research-tag">Predictive Modelling</span>
-            <span class="research-tag">Apache Spark</span>
-            <span class="research-tag">Statistics</span>
-            <span class="research-tag">Big Data</span>
-            <span class="research-tag">Python</span>
-          </div>
-          <a href="https://github.com/Irene-Busah/Big-Data-Science/tree/main/Projects/burnout-severity-research" target="_blank" rel="noopener" class="research-link">VIEW REPO ↗</a>
-        </div>
-
-        <div class="research-card reveal reveal-delay-2">
-          <span class="research-status completed">✓ COMPLETED</span>
-          <div class="research-title">Political Donation Patterns: A Big Data Analysis</div>
-          <div class="research-venue">// Big Data Science · Academic Research</div>
-          <div class="research-desc">
-            Analyzed millions of political donation records using Hadoop MapReduce to uncover geographic, temporal, and demographic patterns in campaign financing. Produced data-driven findings on donor behavior and PAC influence using large-scale ETL pipelines.
-          </div>
-          <div class="research-tags">
-            <span class="research-tag">Hadoop MapReduce</span>
-            <span class="research-tag">ETL Pipelines</span>
-            <span class="research-tag">Data Analysis</span>
-            <span class="research-tag">Python</span>
-            <span class="research-tag">Big Data</span>
-          </div>
-          <a href="https://github.com/Irene-Busah/Big-Data-Science/tree/main/Projects/political-donation-analysis" target="_blank" rel="noopener" class="research-link">VIEW REPO ↗</a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ COMPETITIVE PROGRAMMING ═══ -->
-  <section id="competitive">
-    <div class="section-wrap">
-      <div class="section-header reveal">
-        <span class="section-tag">// 05 — COMPETITIVE PROGRAMMING</span>
-        <h2 class="section-title">CHALLENGE WALL</h2>
-        <div class="section-line"></div>
-      </div>
-
-      <div class="cp-intro reveal">
-        // Every problem is a puzzle waiting to be cracked.<br/>
-        // Below are problems I've personally solved — grouped by the patterns I'm actively grinding.<br/>
-        // Click <strong style="color:var(--neon3)">TRY IT</strong> on any card to attempt the problem yourself. The attempt count is live — you'll see how many other visitors have taken the challenge.
-      </div>
-
-      <!-- Stats -->
-      <div class="cp-stats-row reveal">
-        <div class="cp-stat-card">
-          <span class="cp-stat-num" id="cp-total">18+</span>
-          <span class="cp-stat-label">PROBLEMS LISTED</span>
-        </div>
-        <div class="cp-stat-card">
-          <span class="cp-stat-num" id="cp-topics">5</span>
-          <span class="cp-stat-label">ACTIVE TOPICS</span>
-        </div>
-        <div class="cp-stat-card">
-          <span class="cp-stat-num" id="cp-visitor-attempts">—</span>
-          <span class="cp-stat-label">VISITOR ATTEMPTS</span>
-        </div>
-        <div class="cp-stat-card">
-          <span class="cp-stat-num">∞</span>
-          <span class="cp-stat-label">DAILY GRIND</span>
-        </div>
-      </div>
-
-      <!-- Platforms -->
-      <div class="cp-platforms reveal">
-        <a href="https://leetcode.com/busah" target="_blank" rel="noopener" class="cp-platform">⚡ LEETCODE</a>
-        <a href="https://codeforces.com/profile/irenebusah" target="_blank" rel="noopener" class="cp-platform">🏆 CODEFORCES</a>
-        <a href="https://www.hackerrank.com/profile/@i_busah1" target="_blank" rel="noopener" class="cp-platform">💻 HACKERRANK</a>
-      </div>
-
-      <!-- Filters -->
-      <div class="challenge-wall-header reveal">
-        <div class="challenge-wall-title">// PROBLEMS I'VE CONQUERED — ATTEMPT THEM YOURSELF</div>
-        <div class="challenge-filters">
-          <button class="filter-btn active" data-topic="" data-diff="">ALL</button>
-          <button class="filter-btn" data-topic="sorting" data-diff="">SORTING</button>
-          <button class="filter-btn" data-topic="prefix" data-diff="">PREFIX SUM</button>
-          <button class="filter-btn" data-topic="twopointers" data-diff="">TWO POINTERS</button>
-          <button class="filter-btn" data-topic="sliding-fixed" data-diff="">FIXED WINDOW</button>
-          <button class="filter-btn" data-topic="sliding-dynamic" data-diff="">DYNAMIC WINDOW</button>
-          <button class="filter-btn" data-topic="" data-diff="easy">EASY</button>
-          <button class="filter-btn" data-topic="" data-diff="medium">MEDIUM</button>
-          <button class="filter-btn" data-topic="" data-diff="hard">HARD</button>
-        </div>
-      </div>
-
-      <div class="challenge-grid" id="challenge-grid"></div>
-
-      <div id="challenge-pagination"></div>
-
-      <div class="challenge-wall-footer reveal">
-        // Problems update automatically as I solve more on Codeforces.<br/>
-        // LeetCode problems are curated manually. Last synced: live.
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ BLOG ═══ -->
-  <section id="blog">
-    <div class="section-wrap">
-      <div class="section-header reveal">
-        <span class="section-tag">// 06 — BLOG</span>
-        <h2 class="section-title">THOUGHTS & WRITINGS</h2>
-        <div class="section-line"></div>
-      </div>
-
-      <!-- Weekly digest banner -->
-      <div class="blog-digest-banner reveal" id="blog-digest-banner"></div>
-
-      <!-- Filters -->
-      <div class="blog-filters reveal">
-        <button class="filter-btn blog-filter-btn active" data-filter="all">ALL</button>
-        <button class="filter-btn blog-filter-btn" data-filter="writeup">WRITEUPS</button>
-        <button class="filter-btn blog-filter-btn" data-filter="longform">DEEP DIVES</button>
-      </div>
-
-      <div class="blog-grid" id="blog-grid"></div>
-
-      <div class="blog-coming reveal">
-        // Blog posts are in progress. Subscribe via the contact form to get notified when they drop.<br/>
-        // Also follow on <a href="https://linkedin.com/in/irene-busah" target="_blank" rel="noopener">LinkedIn ↗</a> for shorter weekly updates.
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ CONTACT ═══ -->
-  <section id="contact">
-    <div class="section-wrap">
-      <div class="section-header reveal">
-        <span class="section-tag">// 07 — CONTACT</span>
-        <h2 class="section-title">LET'S CONNECT</h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-left reveal">
-          <p class="contact-intro">
-            Whether you want to collaborate on a data project, discuss an opportunity,
-            or just geek out about algorithms and scalable systems — my inbox is open.
-          </p>
-          <div class="contact-links">
-            <a href="mailto:i.busah123@gmail.com" class="contact-link">
-              <span class="contact-link-icon">📧</span> i.busah123@gmail.com
-            </a>
-            <a href="https://linkedin.com/in/irene-busah" target="_blank" rel="noopener" class="contact-link">
-              <span class="contact-link-icon">💼</span> linkedin.com/in/irene-busah
-            </a>
-            <a href="https://github.com/Irene-Busah" target="_blank" rel="noopener" class="contact-link">
-              <span class="contact-link-icon">🐙</span> github.com/Irene-Busah
-            </a>
-            <a href="https://kaggle.com/irenebusah" target="_blank" rel="noopener" class="contact-link">
-              <span class="contact-link-icon">📊</span> kaggle.com/irenebusah
-            </a>
-            <a href="https://leetcode.com/busah" target="_blank" rel="noopener" class="contact-link">
-              <span class="contact-link-icon">⚡</span> leetcode.com/busah
-            </a>
-            <a href="https://codeforces.com/profile/irenebusah" target="_blank" rel="noopener" class="contact-link">
-              <span class="contact-link-icon">🏆</span> codeforces.com/irenebusah
-            </a>
-          </div>
-        </div>
-        <div class="contact-right reveal reveal-delay-2">
-          <form class="contact-form" id="contact-form" onsubmit="handleSubmit(event)">
-            <div class="form-group">
-              <label class="form-label">// NAME</label>
-              <input type="text" id="name" name="name" class="form-input" placeholder="Your name" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label">// EMAIL</label>
-              <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label">// SUBJECT</label>
-              <input type="text" id="subject" name="subject" class="form-input" placeholder="Collaboration / Opportunity / Just saying hi" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">// MESSAGE</label>
-              <textarea id="message" name="message" class="form-textarea" placeholder="What's on your mind?"></textarea>
-            </div>
-            <button type="submit" class="form-submit" id="form-submit-btn">SEND MESSAGE →</button>
-            <div id="form-status" style="margin-top:1rem;font-family:var(--font-mono);font-size:0.78rem;letter-spacing:1px;"></div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ FOOTER ═══ -->
-  <footer>
-    <div class="footer-logo">IRENE BUSAH</div>
-    <ul class="footer-links">
-      <li><a href="#about">about</a></li>
-      <li><a href="#projects">projects</a></li>
-      <li><a href="#competitive">cp wall</a></li>
-      <li><a href="#blog">blog</a></li>
-    </ul>
-    <div class="footer-copy">© 2025 · Built with precision & passion</div>
   </footer>
 
-  <!-- ═══ SCRIPTS ═══ -->
-  <script type="module">
-    import { initCursor }        from './js/cursor.js';
-    import { initCanvas }        from './js/canvas.js';
-    import { initTypewriter, initReveal, initNav } from './js/typewriter.js';
-    import { initGitHub }        from './js/github.js';
-    import { initChallengeWall } from './js/leetcode.js';
-    import { initBlog }          from './js/blog.js';
-
-    // Boot
-    initCursor();
-    initCanvas();
-    initNav();
-    initReveal();
-    initTypewriter('typed-role', [
-      'Data Scientist',
-      'ML Engineer',
-      'Backend Developer',
-      'Microservices Architect',
-      'Competitive Programmer',
-      'Problem Solver',
-    ]);
-
-    initGitHub().then(() => {
-      // Update hero stat with real repo count
-      const cards = document.querySelectorAll('.repo-card');
-      const statEl = document.getElementById('stat-repos');
-      if (statEl && cards.length > 0) statEl.textContent = cards.length + '+';
-    });
-
-    initChallengeWall();
-    initBlog();
-
-    // Live visitor attempt counter
-    function updateVisitorAttempts() {
-      const data  = JSON.parse(localStorage.getItem('ib_challenge_attempts') || '{}');
-      const total = Object.values(data).reduce((a, b) => a + b, 0);
-      const el    = document.getElementById('cp-visitor-attempts');
-      if (el) el.textContent = total || '0';
-    }
-    updateVisitorAttempts();
-    window.addEventListener('storage', updateVisitorAttempts);
-
-  </script>
-
-  <!-- Contact form handler -->
-  <script>
-    function handleSubmit(e) {
-      e.preventDefault();
-
-      const btn    = document.getElementById('form-submit-btn');
-      const status = document.getElementById('form-status');
-      const form   = document.getElementById('contact-form');
-
-      // Loading state
-      btn.disabled    = true;
-      btn.textContent = 'SENDING...';
-      status.style.color = 'var(--muted)';
-      status.textContent = '// Transmitting message...';
-
-      const now = new Date();
-      const params = {
-        name:    document.getElementById('name').value,
-        email:   document.getElementById('email').value,
-        subject: document.getElementById('subject').value || 'Portfolio Contact',
-        message: document.getElementById('message').value,
-        time:    now.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }),
-      };
-
-      emailjs.send('service_nknvqdx', 'template_bw4nusw', params)
-        .then(() => {
-          btn.textContent        = 'MESSAGE SENT ✓';
-          status.style.color     = 'var(--neon3)';
-          status.textContent     = '// Transmission successful. I will get back to you soon!';
-          form.reset();
-          setTimeout(() => {
-            btn.disabled    = false;
-            btn.textContent = 'SEND MESSAGE →';
-            status.textContent  = '';
-          }, 5000);
-        })
-        .catch((err) => {
-          console.error('EmailJS error:', err);
-          btn.disabled    = false;
-          btn.textContent = 'SEND MESSAGE →';
-          status.style.color = '#ff6b6b';
-          status.textContent = '// Transmission failed. Please email i.busah123@gmail.com directly.';
-        });
-    }
-  </script>
 </body>
 </html>

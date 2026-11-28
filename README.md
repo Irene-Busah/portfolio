@@ -1,101 +1,42 @@
 # Irene Busah — Portfolio
 
-> Personal portfolio of **Irene Busah** — Data Scientist, ML Engineer & Competitive Programmer.
+Personal portfolio of **Irene Busah**, Backend & AI/ML Engineer.
 
-🌐 **Live site:** [irenebusah.dev](https://irenebusah.dev) *(or your GitHub Pages URL)*
+A single static page: no build step and no framework.
 
----
-
-## ✨ Features
-
-- **Live GitHub Projects** — Pulls public repos directly from the GitHub API
-- **Challenge Wall** — Curated LeetCode problems I've solved, grouped by pattern (Sorting, Prefix Sum, Two Pointers, Sliding Window)
-- **Research Section** — Academic & independent research projects
-- **Blog** — Writeups and deep dives *(in progress)*
-- **Contact Form** — Direct email integration
-- **Ambient FX** — Animated canvas background, custom cursor, scanline overlay, scroll-reveal animations
-- **Typewriter** — Cycling role titles in the hero section
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Markup | HTML5 (semantic) |
-| Styling | Vanilla CSS (modular, no frameworks) |
-| Logic | Vanilla JavaScript (ES Modules) |
-| Fonts | Google Fonts — Orbitron, Share Tech Mono, Inter |
-| APIs | GitHub REST API v3, Codeforces API |
-| Hosting | GitHub Pages + Cloudflare |
-
----
-
-## 📁 Project Structure
+## Structure
 
 ```
 portfolio/
-├── index.html          # Single-page app entry point
-├── css/
-│   ├── base.css        # Variables, reset, typography, reveal animations
-│   ├── nav.css         # Navigation bar styles
-│   ├── hero.css        # Hero section
-│   ├── skills.css      # Tech stack grid
-│   ├── projects.css    # GitHub repos grid
-│   ├── cp.css          # Competitive programming challenge wall
-│   ├── blog.css        # Blog section
-│   └── contact.css     # Contact form & links
-└── js/
-    ├── canvas.js       # Animated particle background
-    ├── cursor.js       # Custom cursor with glow effect
-    ├── typewriter.js   # Role typewriter + scroll-reveal + nav highlight
-    ├── github.js       # GitHub API integration (projects section)
-    ├── leetcode.js     # Challenge wall (curated LeetCode problems)
-    └── blog.js         # Blog posts renderer
+├── index.html      # All content: experience, projects, skills, education, contact
+├── css/styles.css  # Light/dark theme tokens and layout
+├── js/main.js      # Theme toggle, mobile menu, active nav link, contact form (EmailJS)
+└── resume.pdf      # Linked from the hero "Resume" button
 ```
 
----
+## Updating content
 
-## 🚀 Local Development
+Everything lives in `index.html`:
 
-> **Important:** This project uses ES Modules (`<script type="module">`), which **require an HTTP server** to run. Opening `index.html` directly via `file://` will cause scripts to be blocked by the browser's CORS policy.
+- **Experience**: add an `<li class="role">` to the `.timeline` list (newest first).
+- **Projects**: add an `<article class="project">` to `.project-grid`. Smaller items go in `.more-list`.
+- **Resume**: replace `resume.pdf` in the repo root.
 
-### Option 1 — Python (fastest, no install)
+## Theme
+
+The site follows the visitor's system light/dark setting. The header toggle overrides it, and the choice is stored in `localStorage`. All colours are CSS variables at the top of `css/styles.css`.
+
+## Local development
+
 ```bash
-cd portfolio
 python3 -m http.server 8080
-# Open http://localhost:8080
+# open http://localhost:8080
 ```
 
-### Option 2 — VS Code Live Server
-Install the **Live Server** extension, then right-click `index.html` → **Open with Live Server**. Make sure it opens via `http://127.0.0.1:...` (not `file://`).
+## Contact form
 
-### Option 3 — Node.js
-```bash
-npx serve .
-# Open the URL it provides
-```
+The form sends through [EmailJS](https://www.emailjs.com/). The service, template and public key are set at the bottom of `js/main.js`.
 
----
+## Deployment
 
-## 🌍 Deployment (GitHub Pages)
-
-1. Push this repo to GitHub
-2. Go to **Settings → Pages**
-3. Set source to `Deploy from a branch` → `main` → `/ (root)`
-4. GitHub will provide a `https://<username>.github.io/<repo>` URL
-
-If using a custom domain (e.g. via Cloudflare), add a `CNAME` file to the root with your domain name.
-
----
-
-## 📬 Contact
-
-- **Email:** i.busah123@gmail.com
-- **LinkedIn:** [linkedin.com/in/irene-busah](https://linkedin.com/in/irene-busah)
-- **GitHub:** [github.com/Irene-Busah](https://github.com/Irene-Busah)
-- **LeetCode:** [leetcode.com/busah](https://leetcode.com/busah)
-
----
-
-*Built with precision & passion.*
+The site is served by GitHub Pages from the `main` branch root.
